@@ -1,0 +1,99 @@
+<div class="angular-host-container">
+  <!-- Left Side: Interactive Builder Frame -->
+  <div className="builder-frame-container" style="flex: 1; height: 100vh; overflow: hidden; position: relative;">
+    <iframe
+      #builderFrame
+      src="email-builder/index.html?hideImportExport=1"
+      title="ForgeMail Builder Frame"
+      style="width: 100%; height: 100%; border: none; display: block;"
+    ></iframe>
+  </div>
+
+  <!-- Right Side: Angular Host Dashboard Control Panel -->
+  <div class="angular-dashboard-panel">
+    <div class="host-header">
+      <div class="host-badge">Angular App Shell</div>
+      <h2>Parent Application Control</h2>
+      <p class="host-sub">Demonstrates two-way iframe postMessage integration</p>
+    </div>
+
+    <!-- Inject template commands -->
+    <div class="host-section">
+      <h3 class="host-section-title">📥 Injected Boilerplates</h3>
+      <p style="font-size: 12px; color: #94a3b8; margin-bottom: 12px;">
+        Push custom JSON configurations from Angular directly into the builder:
+      </p>
+      <div class="host-actions-grid">
+        <button class="host-btn" (click)="loadTemplate('welcome')">
+          🔵 Welcome Onboarding
+        </button>
+        <button class="host-btn" (click)="loadTemplate('receipt')">
+          🟢 Subscription Invoice
+        </button>
+        <button class="host-btn" (click)="loadTemplate('promo')">
+          🔴 Flash Sale Promo
+        </button>
+      </div>
+    </div>
+
+    <!-- Active synchronization details -->
+    <div class="host-section">
+      <h3 class="host-section-title">⏱️ Sync & Actions</h3>
+      <div class="status-indicator">
+        <span class="status-dot"></span>
+        <span style="font-size: 13px; color: #f1f5f9;">
+          Last Template Change: <strong>{{ lastSavedTime }}</strong>
+        </span>
+      </div>
+      
+      <button class="btn-host-primary" (click)="requestCompiledOutput()">
+        ⚙️ Request HTML/JSON Compile Output
+      </button>
+    </div>
+
+    <!-- Visual Output Panel -->
+    <div class="host-section" style="flex: 1; min-height: 350px; display: flex; flex-direction: column; overflow: hidden;">
+      <h3 class="host-section-title">💾 Output Code Viewer</h3>
+      
+      <div class="output-tabs">
+        <button 
+          class="output-tab" 
+          [class.active]="!showHtmlPreview"
+          (click)="showHtmlPreview = false"
+        >
+          JSON Schema
+        </button>
+        <button 
+          class="output-tab" 
+          [class.active]="showHtmlPreview"
+          (click)="showHtmlPreview = true"
+        >
+          Responsive HTML
+        </button>
+      </div>
+
+      <div class="output-content-container">
+        @if (!showHtmlPreview) {
+          <div class="code-box-wrapper">
+            <div class="code-box-header">
+              <span>CURRENT JSON CONFIGURATION</span>
+            </div>
+            <textarea class="code-box-area" readonly>{{ currentTemplateJson || '// Modify builder elements or click compile to view schema' }}</textarea>
+          </div>
+        } @else {
+          <div class="code-box-wrapper">
+            <div class="code-box-header">
+              <span>RESPONSIVE HTML OUTPUT</span>
+              @if (compiledHtml) {
+                <button class="download-link" (click)="downloadHtml()">
+                  📥 Download
+                </button>
+              }
+            </div>
+            <textarea class="code-box-area" readonly>{{ compiledHtml || '// Click "Request HTML/JSON Compile Output" above to generate HTML code' }}</textarea>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>
